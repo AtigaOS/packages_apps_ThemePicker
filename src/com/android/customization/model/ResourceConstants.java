@@ -75,6 +75,12 @@ public interface ResourceConstants {
      * Secure Setting used to store the currently set theme.
      */
     String THEME_SETTING = Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES;
+
+    /**
+     * Secure Setting used to toggle AOSP-style themed icons.
+     * Keep in sync with Launcher3 {@code ThemedIconManager.THEMED_ICON_KEY}.
+     */
+    String THEMED_ICON_KEY = "themed_icon";
     String CONFIG_BODY_FONT_FAMILY = "config_bodyFontFamily";
     String CONFIG_HEADLINE_FONT_FAMILY = "config_headlineFontFamily";
     String[] ICONS_FOR_PREVIEW = {

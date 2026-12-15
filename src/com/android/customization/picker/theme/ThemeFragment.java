@@ -27,6 +27,7 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,6 +49,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.customization.model.CustomizationManager.Callback;
 import com.android.customization.model.CustomizationManager.OptionsFetchedListener;
+import com.android.customization.model.ResourceConstants;
 import com.android.customization.model.theme.ThemeBundle;
 import com.android.customization.model.theme.ThemeBundle.PreviewInfo;
 import com.android.customization.model.theme.ThemeManager;
@@ -91,6 +93,7 @@ public class ThemeFragment extends ToolbarFragment {
 
     private RecyclerView mOptionsContainer;
     private CheckBox mUseMyWallpaperButton;
+    private Switch mThemedIconsToggle;
     private OptionSelectorController<ThemeBundle> mOptionsController;
     private ThemeManager mThemeManager;
     private ThemesUserEventLogger mEventLogger;
@@ -133,6 +136,8 @@ public class ThemeFragment extends ToolbarFragment {
         });
         mUseMyWallpaperButton = view.findViewById(R.id.use_my_wallpaper);
         mUseMyWallpaperButton.setOnCheckedChangeListener(this::onUseMyWallpaperCheckChanged);
+        mThemedIconsToggle = view.findViewById(R.id.themed_icons_toggle);
+        mThemedIconsToggle.setOnCheckedChangeListener(this::onThemedIconsCheckedChanged);
         setUpOptions(savedInstanceState);
 
         return view;
@@ -163,6 +168,12 @@ public class ThemeFragment extends ToolbarFragment {
         mTicker = TimeTicker.registerNewReceiver(getContext(), this::updateTime);
         reloadWallpaper();
         updateTime();
+        if (mThemedIconsToggle != null) {
+            mThemedIconsToggle.setOnCheckedChangeListener(null);
+            mThemedIconsToggle.setChecked(Settings.Secure.getInt(
+                    getContext().getContentResolver(), ResourceConstants.THEMED_ICON_KEY, 0) != 0);
+            mThemedIconsToggle.setOnCheckedChangeListener(this::onThemedIconsCheckedChanged);
+        }
     }
 
     private void updateTime() {
@@ -209,6 +220,11 @@ public class ThemeFragment extends ToolbarFragment {
     private void onUseMyWallpaperCheckChanged(CompoundButton checkbox, boolean checked) {
         mUseMyWallpaper = checked;
         reloadWallpaper();
+    }
+
+    private void onThemedIconsCheckedChanged(CompoundButton button, boolean checked) {
+        Settings.Secure.putInt(getContext().getContentResolver(),
+                ResourceConstants.THEMED_ICON_KEY, checked ? 1 : 0);
     }
 
     private void reloadWallpaper() {
