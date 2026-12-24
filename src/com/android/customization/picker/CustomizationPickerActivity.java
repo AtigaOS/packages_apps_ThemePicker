@@ -79,7 +79,6 @@ public class CustomizationPickerActivity extends FragmentActivity implements Wal
 
     private static final String TAG = "CustomizationPickerActivity";
     private static final String WALLPAPER_FLAVOR_EXTRA = "com.android.launcher3.WALLPAPER_FLAVOR";
-    private static final String WALLPAPER_FOCUS = "focus_wallpaper";
     private static final String WALLPAPER_ONLY = "wallpaper_only";
 
     private WallpaperPickerDelegate mDelegate;
@@ -119,12 +118,6 @@ public class CustomizationPickerActivity extends FragmentActivity implements Wal
                 fm.beginTransaction()
                         .replace(R.id.fragment_container, CustomizationHomeFragment.newInstance())
                         .commitNow();
-
-                // Jump straight to the Wallpaper section if we started from the launcher.
-                if (WALLPAPER_FOCUS.equals(getIntent()
-                        .getStringExtra(WALLPAPER_FLAVOR_EXTRA))) {
-                    showSection(R.id.nav_wallpaper);
-                }
             }
         }
     }
