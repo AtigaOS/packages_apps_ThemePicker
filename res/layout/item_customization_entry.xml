@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/bg_card_section"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/entry_horizontal_padding"
+    android:paddingTop="@dimen/entry_vertical_padding"
+    android:paddingEnd="@dimen/entry_horizontal_padding"
+    android:paddingBottom="@dimen/entry_vertical_padding">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/entry_title"
+            style="@style/SectionEntryTitleTextStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/entry_subtitle"
+            style="@style/SectionEntrySubtitleTextStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"/>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="@dimen/entry_icon_size"
+        android:layout_height="@dimen/entry_icon_size"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/bg_entry_icon">
+
+        <ImageView
+            android:id="@+id/entry_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:tint="@color/text_primary"/>
+    </FrameLayout>
+
+</LinearLayout>

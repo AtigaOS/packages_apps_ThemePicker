@@ -37,6 +37,7 @@
         android:layout_gravity="center_horizontal"
         android:padding="@dimen/option_tile_padding_vertical"
         android:background="@drawable/option_border"
+        android:duplicateParentState="true"
         android:gravity="center">
         <ImageView
             android:id="@+id/grid_option_thumbnail"

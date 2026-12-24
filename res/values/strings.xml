@@ -190,4 +190,10 @@
 
     <!-- Generic error message [CHAR_LIMIT=NONE] -->
     <string name="something_went_wrong">Oops! Something went wrong.</string>
+
+    <!-- Customization home section summaries -->
+    <string name="section_wallpaper_summary">Choose your wallpaper</string>
+    <string name="section_style_summary">Font, icons, shapes &amp; colors</string>
+    <string name="section_clock_summary">Pick a clock face</string>
+    <string name="section_grid_summary">App grid size</string>
 </resources>

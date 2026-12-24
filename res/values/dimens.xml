@@ -109,4 +109,16 @@
 
     <dimen name="min_taptarget_height">48dp</dimen>
 
+    <!-- Material3-inspired layout tokens -->
+    <dimen name="card_corner_radius">24dp</dimen>
+    <dimen name="panel_corner_radius">28dp</dimen>
+    <dimen name="entry_icon_size">56dp</dimen>
+    <dimen name="entry_icon_padding">14dp</dimen>
+    <dimen name="entry_horizontal_padding">20dp</dimen>
+    <dimen name="entry_vertical_padding">16dp</dimen>
+    <dimen name="home_header_text_size">28sp</dimen>
+    <dimen name="entry_title_text_size">16sp</dimen>
+    <dimen name="entry_subtitle_text_size">13sp</dimen>
+    <dimen name="option_tile_corner_radius">16dp</dimen>
+
 </resources>

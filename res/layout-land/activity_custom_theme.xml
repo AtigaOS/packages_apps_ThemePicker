@@ -20,6 +20,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/picker_background"
     tools:context="com.android.customization.picker.theme.CustomThemeActivity">
 
     <FrameLayout
@@ -45,14 +46,14 @@
             android:paddingHorizontal="12dp">
             <Button
                 android:id="@+id/previous_button"
-                style="@style/ActionSecondaryButton"
+                style="@style/PillSecondaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
                 android:text="@string/custom_theme_previous"/>
             <Button
                 android:id="@+id/next_button"
-                style="@style/ActionPrimaryButton"
+                style="@style/PillPrimaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|center_vertical"

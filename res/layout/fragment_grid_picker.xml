@@ -20,7 +20,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="?android:colorPrimary">
+    android:background="@color/picker_background">
     <include layout="@layout/section_header"/>
 
     <FrameLayout
@@ -36,7 +36,7 @@
                 android:id="@+id/grid_preview_pager"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@color/preview_pager_background"
+                android:background="@color/picker_background"
                 app:card_style="screen_aspect_ratio"
                 app:layout_constrainedHeight="true"
                 app:layout_constraintBottom_toTopOf="@id/options_container"
@@ -54,6 +54,9 @@
                 android:layout_height="@dimen/options_container_height"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginTop="10dp"
+                android:background="@drawable/bg_panel_bottom"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
                 app:layout_constraintBottom_toTopOf="@id/placeholder"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -71,7 +74,7 @@
 
             <Button
                 android:id="@+id/apply_button"
-                style="@style/ActionPrimaryButton"
+                style="@style/PillPrimaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"

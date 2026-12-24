@@ -19,7 +19,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="?android:colorPrimary">
+    android:background="@color/picker_background">
     <include layout="@layout/section_header"/>
 
     <LinearLayout
@@ -31,7 +31,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@color/secondary_color">
+            android:background="@color/picker_background">
             <include
                 android:id="@+id/component_preview_content"
                 android:layout_width="match_parent"

@@ -45,4 +45,14 @@
     <color name="cover_title_color">@color/white_88_alpha</color>
 
     <color name="preview_pager_background">@color/google_grey900</color>
+
+    <!-- Material3-inspired surface tokens -->
+    <color name="picker_background">#121212</color>
+    <color name="surface_card">#1E1E22</color>
+    <color name="entry_icon_bg">#2C2C31</color>
+    <color name="text_primary">#E6E1E5</color>
+    <color name="text_secondary">#C4C7C5</color>
+    <color name="pill_primary_bg">#8AB4F8</color>
+    <color name="pill_primary_text">#062E6F</color>
+    <color name="option_border_selected">#8AB4F8</color>
 </resources>

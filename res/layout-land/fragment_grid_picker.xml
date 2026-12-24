@@ -19,7 +19,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent" xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:background="?android:colorPrimary">
+    android:background="@color/picker_background">
     <include layout="@layout/section_header"/>
 
     <FrameLayout
@@ -36,7 +36,7 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@color/secondary_color"
+            android:background="@color/picker_background"
             app:card_style="screen_aspect_ratio"/>
 
         <LinearLayout
@@ -49,6 +49,9 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/options_container"
+        android:background="@drawable/bg_panel_bottom"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"/>
@@ -59,7 +62,7 @@
                 android:paddingHorizontal="10dp">
                 <Button
                     android:id="@+id/apply_button"
-                    style="@style/ActionPrimaryButton"
+                    style="@style/PillPrimaryButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"

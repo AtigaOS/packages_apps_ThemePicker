@@ -40,7 +40,8 @@
         android:layout_gravity="center_horizontal"
         android:paddingHorizontal="@dimen/option_tile_padding_horizontal"
         android:paddingVertical="@dimen/option_tile_padding_vertical"
-        android:background="@drawable/option_border">
+        android:background="@drawable/option_border"
+        android:duplicateParentState="true">
         <ImageView
             android:id="@+id/theme_option_icon"
             android:layout_width="@dimen/theme_option_icon_sample_width"
