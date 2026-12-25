@@ -18,11 +18,14 @@ package com.android.customization.picker;
 import android.content.Context;
 import android.graphics.drawable.BitmapDrawable;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.text.format.DateFormat;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import androidx.annotation.DrawableRes;
@@ -34,6 +37,7 @@ import androidx.fragment.app.Fragment;
 
 import com.android.customization.model.CustomizationManager;
 import com.android.customization.model.CustomizationOption;
+import com.android.customization.model.ResourceConstants;
 import com.android.customization.model.clock.ClockManager;
 import com.android.customization.model.grid.GridOptionsManager;
 import com.android.customization.model.theme.ThemeManager;
@@ -71,6 +75,7 @@ public class CustomizationHomeFragment extends Fragment implements TimeTicker.Ti
     private CustomizationHomeHost mHost;
     private ImageView mWallpaperPreview;
     private TextView mClockView;
+    private Switch mThemedIconsToggle;
     private TimeTicker mTicker;
     private Context mTickerContext;
     private WallpaperInfo mHomeWallpaper;
@@ -90,6 +95,8 @@ public class CustomizationHomeFragment extends Fragment implements TimeTicker.Ti
                 R.layout.fragment_customization_home, container, /* attachToRoot */ false);
         mWallpaperPreview = view.findViewById(R.id.home_preview_wallpaper);
         mClockView = view.findViewById(R.id.home_preview_clock);
+        mThemedIconsToggle = view.findViewById(R.id.themed_icons_toggle);
+        mThemedIconsToggle.setOnCheckedChangeListener(this::onThemedIconsCheckedChanged);
         mPreviewLoaded = false;
 
         mWallpaperPreview.addOnLayoutChangeListener(
@@ -227,6 +234,14 @@ public class CustomizationHomeFragment extends Fragment implements TimeTicker.Ti
         mClockView.setText(DateFormat.getTimeFormat(getContext()).format(new Date()));
     }
 
+    private void onThemedIconsCheckedChanged(CompoundButton button, boolean checked) {
+        if (getContext() == null) {
+            return;
+        }
+        Settings.Secure.putInt(getContext().getContentResolver(),
+                ResourceConstants.THEMED_ICON_KEY, checked ? 1 : 0);
+    }
+
     @Override
     public void onResume() {
         super.onResume();
@@ -234,6 +249,12 @@ public class CustomizationHomeFragment extends Fragment implements TimeTicker.Ti
         bindEntries(view);
         loadActiveSubtitles();
         loadWallpaperPreview();
+        if (mThemedIconsToggle != null && getContext() != null) {
+            mThemedIconsToggle.setOnCheckedChangeListener(null);
+            mThemedIconsToggle.setChecked(Settings.Secure.getInt(
+                    getContext().getContentResolver(), ResourceConstants.THEMED_ICON_KEY, 0) != 0);
+            mThemedIconsToggle.setOnCheckedChangeListener(this::onThemedIconsCheckedChanged);
+        }
         mTickerContext = getContext().getApplicationContext();
         mTicker = TimeTicker.registerNewReceiver(mTickerContext, this);
         updateClock();
